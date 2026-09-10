@@ -19,6 +19,19 @@ Grove is published from the Urbit ship `~palrum-roclur`
 |install ~palrum-roclur %grove
 ```
 
+## Runtime compatibility
+
+This desk targets **Zuse `%408`**. See [the compatibility notes](docs/zuse-408.md)
+for the changes, verification, and local installation procedure.
+
+Run the Hoon compatibility regression tests from a `%408` ship's Dojo:
+
+```hoon
+-test /=grove=/tests/compatibility/zuse-408
+```
+
+Run the UI tests from `grove-ui/` with `npm ci` followed by `npm test`.
+
 
 
 ## License

@@ -1,5 +1,10 @@
 # Grove — Project Handoff / Status
 
+**2026-09-10 update:** Zuse `%408` support is implemented and verified on an
+isolated Vere 4.6 / 408k-rc1 ship. See [compatibility notes](docs/zuse-408.md).
+The change fixes bundled mark compilation without changing Grove's agents or
+version-8 state. Publishing to `~palrum-roclur` remains a separate deployment.
+
 _Last updated 2026-07-06. Companion to the full audit in `GROVE-AUDIT-2026-07-06.md` (this repo) and Austin's cross-project handoff at `~/Desktop/AI-HANDOFF-2026-07-06.md`._
 
 ## What Grove is

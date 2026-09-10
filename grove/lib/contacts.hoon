@@ -270,7 +270,7 @@
     =?  c  !?=(~ groups.o)
       %+  ~(put by c)  %groups
       :-  %set
-      %-  ~(run in groups.o)
+      %-  ~(run in `(set flag:g)`groups.o)
       |=  =flag:g
       flag/flag
     c
