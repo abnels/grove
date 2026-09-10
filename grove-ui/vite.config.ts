@@ -4,6 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
 
 const SHIP = process.env.SHIP_URL || 'http://localhost';
+const clayName = (name: string) => name.toLowerCase().replace(/[^a-z0-9-]/g, '-');
 
 export default defineConfig({
   plugins: [
@@ -67,10 +68,17 @@ export default defineConfig({
         // Content-hashed filenames so the precache gets a real revision per
         // asset — otherwise Workbox serves the old bundle forever after an OTA
         // (new shell, stale JS/CSS). index.html references are rewritten by
-        // vite, so hashing is safe (H5).
-        entryFileNames: 'assets/[name].[hash].js',
-        chunkFileNames: 'assets/[name].[hash].js',
-        assetFileNames: 'assets/[name].[hash][extname]',
+        // vite, so hashing is safe (H5). Clay requires a valid lowercase
+        // filename stem: extra dots and base64 hash characters are omitted
+        // on import. Keep hashes, using hex and hyphenated stems.
+        hashCharacters: 'hex',
+        entryFileNames: chunk => `assets/${clayName(chunk.name)}-[hash].js`,
+        chunkFileNames: chunk => `assets/${clayName(chunk.name)}-[hash].js`,
+        assetFileNames: asset => {
+          const name = asset.names[0] || 'asset';
+          const ext = path.extname(name);
+          return `assets/${clayName(name.slice(0, name.length - ext.length))}-[hash]${ext.toLowerCase()}`;
+        },
       },
     },
   },

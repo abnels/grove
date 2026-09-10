@@ -15,6 +15,10 @@ alone exposed several previously unused, broken marks in this desk. The update:
 - Removes three unused Kiln marks (`approve-merge`, `jump`, `sync-update`) whose
   required types are absent from Grove's deliberately reduced `sur/hood.hoon`.
   Grove does not reference these marks; the ship's base desk owns Kiln.
+- Uses lowercase, hyphenated UI asset names with hexadecimal content hashes.
+  Clay omitted the previous names containing extra dots and mixed-case hashes,
+  leaving the HTML without its JavaScript, CSS, and PDF worker. The UI and
+  service-worker precache are rebuilt with importable, cache-busting filenames.
 
 The Grove agents and version-8 persisted state format are unchanged. File bytes
 continue to live in agent state. This change does not migrate storage or alter
@@ -37,8 +41,11 @@ later 408 patch releases were individually tested.
   and the exact five uploaded bytes (`hello`).
 - An authenticated JSON upload through Eyre's channel API appeared in the
   authenticated `/~/scry/grove/files.json` response.
-- `/apps/grove/` returned HTTP 200 with the existing built UI.
-- All **160 UI tests in 18 files** passed. No UI rebuild was needed.
+- `/apps/grove/` returned HTTP 200 with the rebuilt UI. Both JavaScript bundles,
+  the CSS, and the PDF worker returned HTTP 200 and matched the built files byte
+  for byte after Clay import.
+- The TypeScript check and production/PWA builds passed, as did all **160 UI
+  tests in 18 files**.
 
 The isolated ship did not test cross-ship sharing or perform a live production
 409-to-408 OTA. The saved-state test invokes Grove's actual `on-save` and
